@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { parseSvg } from "@/lib/svg";
 import { icons, type IconName } from "./icons";
 
 interface Props extends HTMLAttributes<"svg"> {
@@ -7,6 +8,9 @@ interface Props extends HTMLAttributes<"svg"> {
 }
 const { name, ...attrs } = Astro.props;
 const icon = icons[name];
+const elements = parseSvg(icon.body);
 ---
 
-<svg viewBox={icon.viewBox} fill="none" aria-hidden="true" {...attrs} set:html={icon.body} />
+<svg viewBox={icon.viewBox} fill="none" aria-hidden="true" {...attrs}>
+  {elements.map(({ tag: Tag, attrs: elAttrs }) => <Tag {...elAttrs} />)}
+</svg>

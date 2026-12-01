@@ -58,7 +58,15 @@ const columns = [
                   <li>
                     <a href={link.href} class={linkClass} {...ext(link.href)}>
                       {/* Long emails wrap after the "@" instead of mid-word on small phones. */}
-                      <Fragment set:html={link.label.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`).replace("@", "@<wbr>")} />
+                      {link.label.includes("@") ? (
+                        <Fragment>
+                          {link.label.slice(0, link.label.indexOf("@") + 1)}
+                          <wbr />
+                          {link.label.slice(link.label.indexOf("@") + 1)}
+                        </Fragment>
+                      ) : (
+                        link.label
+                      )}
                     </a>
                   </li>
                 ))}

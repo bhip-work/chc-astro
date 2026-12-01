@@ -1,11 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { parseSvg } from "@/lib/svg";
 import { lineIconPaths, type LineIconName } from "./line-icons";
 
 interface Props extends HTMLAttributes<"svg"> {
   name: LineIconName;
 }
 const { name, ...attrs } = Astro.props;
+const elements = parseSvg(lineIconPaths[name]);
 ---
 
 <svg
@@ -17,5 +19,6 @@ const { name, ...attrs } = Astro.props;
   stroke-linejoin="round"
   aria-hidden="true"
   {...attrs}
-  set:html={lineIconPaths[name]}
-/>
+>
+  {elements.map(({ tag: Tag, attrs: elAttrs }) => <Tag {...elAttrs} />)}
+</svg>

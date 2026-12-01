@@ -1,6 +1,7 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import type { HomePage } from "@/config/pages/home";
+import { parseSvg } from "@/lib/svg";
 
 interface Props {
   content: HomePage["logos"];
@@ -34,7 +35,11 @@ const marks: Record<string, string> = {
             {content.items.map((logo) => (
               <li>
                 <span role="img" aria-label={logo.name} class="flex items-center gap-2 text-[#7e7f80]/65 transition-colors duration-300 hover:text-ink">
-                  <svg viewBox="0 0 24 24" class="size-5 lg:size-6" fill="currentColor" aria-hidden="true" set:html={marks[logo.shape]} />
+                  <svg viewBox="0 0 24 24" class="size-5 lg:size-6" fill="currentColor" aria-hidden="true">
+                    {parseSvg(marks[logo.shape]).map(({ tag: Tag, attrs }) => (
+                      <Tag {...attrs} />
+                    ))}
+                  </svg>
                   <span aria-hidden="true" class="font-heading-flex text-xl leading-none font-semibold tracking-[-0.03em] lg:text-[26px]">
                     {logo.name}
                   </span>
