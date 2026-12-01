@@ -20,7 +20,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
     </div>
   </PageHero>
   <LogoStrip content={homePage.logos} />
-  <!-- Desktop: large rows. Phones: the stacked step cards from the Figma mobile frame. -->
+  {/* Desktop: large rows. Phones: the stacked step cards from the Figma mobile frame. */}
   <StepRows content={howItWorksPage.steps} />
   <div class="md:hidden">
     <HowItWorks content={homePage.howItWorks} />

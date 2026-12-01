@@ -7,7 +7,7 @@ import NavLinks from "./NavLinks.astro";
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-surface">
-  <!-- Desktop (1024px and up) -->
+  {/* Desktop (1024px and up) */}
   <div class="mx-auto hidden h-[51.5px] max-w-[108rem] items-stretch justify-between lg:flex">
     <nav aria-label="Main" class="flex items-stretch">
       <div class="flex items-center border-r border-line px-4">
@@ -20,7 +20,7 @@ import NavLinks from "./NavLinks.astro";
     </div>
   </div>
 
-  <!-- Mobile and tablet -->
+  {/* Mobile and tablet */}
   <div class="flex h-11 items-center justify-between px-4 sm:px-6 lg:hidden">
     <Logo showName size="xs" />
     <MobileMenu links={siteConfig.nav.mobile} />

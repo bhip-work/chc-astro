@@ -53,7 +53,7 @@ const data = {
 ---
 
 <figure data-hero-mockup data-config={JSON.stringify(data)} aria-label={mockup.label} class="relative h-full w-[1140px] overflow-hidden bg-[#fbbf24]">
-  <!-- Largest element on the page: load it first -->
+  {/* Largest element on the page: load it first */}
   <Image
     src={getImage(background)}
     alt=""
@@ -64,7 +64,7 @@ const data = {
     class="absolute inset-0 size-full object-cover"
   />
   <div class="bg-dots absolute inset-x-20 top-1/2 h-[402px] -translate-y-1/2">
-    <!-- Connector lines (on half pixels so 1px strokes are crisp) -->
+    {/* Connector lines (on half pixels so 1px strokes are crisp) */}
     <svg aria-hidden="true" viewBox="0 0 980 402" class="pointer-events-none absolute inset-0 size-full text-line-strong" fill="none">
       <g stroke="currentColor" stroke-width="1">
         <path d="M258 79.5H321"></path>
@@ -74,7 +74,7 @@ const data = {
         <path d="M584 250.5H640.5V213.5H826.5V246"></path>
       </g>
     </svg>
-    <!-- Red dot that travels to the active card (restarted by the script on each step) -->
+    {/* Red dot that travels to the active card (restarted by the script on each step) */}
     <span
       data-dot
       aria-hidden="true"
@@ -82,7 +82,7 @@ const data = {
       style={`offset-path: path("${paths[step.highlight]}"); offset-rotate: 0deg`}
     ></span>
 
-    <!-- Step pill -->
+    {/* Step pill */}
     <div class={cn(card, "absolute top-[14px] left-[50px] flex w-[214px] items-center gap-2 rounded-full border-[#efefef] px-3 py-1.5")}>
       <span class="size-1.5 rounded-full bg-brand"></span>
       <span data-step-label class="relative inline-grid flex-1 text-[11px] leading-4 font-semibold text-ink">
@@ -93,14 +93,14 @@ const data = {
       </span>
     </div>
 
-    <!-- Client pill -->
+    {/* Client pill */}
     <div class={cn(card, "absolute top-[63px] left-[50px] flex w-[207px] items-center gap-1.5 border-[#efefef] px-3 py-2")}>
       <span class="text-[11px] leading-[14px] text-subtle">{mockup.client.label}</span>
       <span class="flex-1 text-[11px] leading-[14px] font-bold text-ink">{mockup.client.name}</span>
       <span class="text-[10px] leading-[14px] text-subtle">{mockup.client.date}</span>
     </div>
 
-    <!-- Agent card -->
+    {/* Agent card */}
     <div data-glow="agent" class={cn(card, glow(step.highlight === "agent"), "absolute top-10 left-[321px] flex w-60 flex-col gap-2.5 px-2.5 py-2")}>
       <div class="flex items-center gap-2">
         <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-white">
@@ -114,7 +114,7 @@ const data = {
       <div class="flex gap-1">{mockup.agent.tags.map((tag) => <span class={chip}>{tag}</span>)}</div>
     </div>
 
-    <!-- Launch checklist -->
+    {/* Launch checklist */}
     <div class={cn(card, "absolute top-[146px] left-[50px] flex w-[534px] flex-col gap-4 border-[#efefef] px-4 py-3.5")}>
       <div class="flex items-center justify-between border-b border-line pb-4">
         <p class="text-[13px] leading-4 font-bold tracking-[0.02em] text-ink">{mockup.checklistTitle}</p>
@@ -130,7 +130,7 @@ const data = {
                 <span class="w-16 shrink-0 text-[11px] leading-[14px] font-medium text-muted">{row}</span>
                 <span class="h-[5px] flex-1 overflow-hidden rounded-full bg-[#f3f3f3]">
                   <span data-bar class="relative block h-full overflow-hidden rounded-full bg-brand" style={`width: ${value}%`}>
-                    <!-- Green sweeps in from the left on "Live" (no muddy colour mix) -->
+                    {/* Green sweeps in from the left on "Live" (no muddy colour mix) */}
                     <span data-bar-done class="absolute inset-0 origin-left bg-[#15803d]" style="transform: scaleX(0)" />
                   </span>
                 </span>
@@ -148,7 +148,7 @@ const data = {
       </ul>
     </div>
 
-    <!-- Task: launch website -->
+    {/* Task: launch website */}
     <div data-glow="launch" class={cn(card, glow(step.highlight === "launch"), "absolute top-10 left-[656px] flex w-60 flex-col gap-2.5 px-2.5 py-2")}>
       <div>
         <p class="text-xs leading-[14px] font-semibold text-ink">{launchTask.title}</p>
@@ -157,12 +157,12 @@ const data = {
       {"tags" in launchTask && <div class="flex gap-1">{launchTask.tags.map((tag) => <span class={chip}>{tag}</span>)}</div>}
     </div>
 
-    <!-- "Task details" pill -->
+    {/* "Task details" pill */}
     <span class={cn(card, "absolute top-[148px] left-[703px] rounded-full border-[#efefef] px-2.5 py-1 text-[10px] leading-4 font-semibold text-subtle")}>
       {mockup.detailsLabel}
     </span>
 
-    <!-- Outreach task + status toast -->
+    {/* Outreach task + status toast */}
     <div class="absolute top-[246px] left-[723px] flex w-[206px] flex-col items-center gap-2.5">
       <div data-glow="outreach" class={cn(card, glow(step.highlight === "outreach"), "w-full px-2.5 py-2")}>
         <p class="text-xs leading-[14px] font-semibold text-ink">{outreachTask.title}</p>

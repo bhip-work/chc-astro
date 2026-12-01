@@ -22,7 +22,7 @@ const columns = [
 ---
 
 <footer class="relative isolate overflow-hidden px-4 pb-4 md:px-8 md:pb-[100px]">
-  <!-- Decorative tile background (same crop as Figma) -->
+  {/* Decorative tile background (same crop as Figma) */}
   <Image
     src={getImage(footer.background.mobile)}
     alt=""
@@ -40,7 +40,7 @@ const columns = [
 
   <div data-reveal data-y="40" class="@container relative mx-auto max-w-site overflow-hidden bg-surface p-3">
     <div class="relative z-10 grid grid-cols-2 border border-line px-3 md:grid-cols-3 md:border-0 md:px-0 xl:grid-cols-[452fr_223fr_222fr_319fr] xl:grid-rows-[308px_auto]">
-      <!-- Tagline + newsletter -->
+      {/* Tagline + newsletter */}
       <div class="col-span-2 flex flex-col gap-8 pt-10 pb-8 md:col-span-3 md:gap-14 md:border md:border-line md:p-8 xl:col-span-1 xl:border-r-0 xl:pt-[31px] xl:pl-[37px]">
         <p class="max-w-[307px] font-heading-flex text-h3 font-semibold text-ink">{footer.tagline}</p>
         <NewsletterForm {...footer.newsletter} />
@@ -92,14 +92,14 @@ const columns = [
         })
       }
 
-      <!-- Brand mark on a grid (heart on desktop, diamond on phones – as in Figma) -->
+      {/* Brand mark on a grid (heart on desktop, diamond on phones – as in Figma) */}
       <div class="relative col-span-2 aspect-[314/303] border-t border-line md:col-span-1 md:aspect-auto md:min-h-64 md:border-t-0 md:border-r md:border-b xl:border-t">
         <img src="/images/patterns/mark-grid.svg" alt="" class="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
         <img src={brand.mark} alt="" width="167" height="141" loading="lazy" decoding="async" class="absolute top-1/2 left-1/2 hidden h-auto w-[52%] max-w-[166px] -translate-1/2 md:block" />
         <img src={brand.markAlt} alt="" width="177" height="185" loading="lazy" decoding="async" class="absolute top-1/2 left-1/2 h-auto w-[56%] -translate-1/2 md:hidden" />
       </div>
 
-      <!-- Bottom row: copyright + credit | privacy | terms -->
+      {/* Bottom row: copyright + credit | privacy | terms */}
       <div class="flex flex-col items-center justify-center gap-1 border-t border-r border-line px-2 py-6 text-center md:items-start md:border-t-0 md:border-b md:border-l md:px-[19px] md:py-8 md:text-left xl:border-r-0">
         <p class="text-sm leading-5 whitespace-nowrap text-ink">{footer.copyright}</p>
         {
@@ -126,7 +126,7 @@ const columns = [
       </div>
     </div>
 
-    <!-- Giant wordmark over a faint grid. Real text from siteConfig.name at the exact Figma size (1216×207). -->
+    {/* Giant wordmark over a faint grid. Real text from siteConfig.name at the exact Figma size (1216×207). */}
     <div aria-hidden="true" class="relative -mx-3 -mb-3 h-[26cqw] overflow-hidden md:h-[20cqw]">
       <img src="/images/patterns/grid.svg" alt="" class="absolute inset-0 size-full object-cover object-top" loading="lazy" decoding="async" />
       <svg viewBox="0 0 1216 207" class="absolute top-[11cqw] left-1/2 block w-[97.3cqw] -translate-x-1/2 overflow-visible md:top-[5cqw] md:w-[calc(100cqw-24px)]">

@@ -49,7 +49,7 @@ const jsonLd = {
 <BaseLayout title={meta.title} description={meta.excerpt} type="article" image={share.src}>
   <JsonLd slot="head" data={jsonLd} />
   <article>
-    <!-- Header -->
+    {/* Header */}
     <Container bordered class="relative overflow-hidden">
       <div aria-hidden="true" class="bg-dots h-12 border-b border-line lg:h-[74px]"></div>
       <CornerSquares side="left" />
@@ -93,7 +93,7 @@ const jsonLd = {
       </div>
     </Container>
 
-    <!-- Body + sidebar -->
+    {/* Body + sidebar */}
     <Container bordered class="grid border-t border-dashed border-t-line-strong lg:grid-cols-[minmax(0,806fr)_minmax(0,434fr)]">
       <div class="px-6 py-10 sm:px-8 lg:border-r lg:border-dashed lg:border-line-strong lg:px-10 lg:py-10">
         <div class="max-w-[724px]">
